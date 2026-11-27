@@ -1,0 +1,243 @@
+/* ============================================================
+   Une seule police (Inter) et une seule palette pour toute la page
+   ============================================================ */
+:root {
+  --encre: #1f2a33;
+  --bleu: #2d5066;
+  --bleu-clair: #5b7b92;
+  --orange: #e2572b;
+  --gris: #6f7c86;
+  --gris-texte: #5b6670;
+  --trait: #d5dbe0;
+  --fond: #ffffff;
+  --fond-doux: #f1f4f6;
+  --police: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--encre);
+  background: var(--fond);
+}
+
+/* ---------- Logo : en haut à droite pendant tout le défilement ---------- */
+.logo {
+  position: fixed;
+  top: 0.75rem;
+  right: 1rem;
+  height: 44px;
+  width: auto;
+  z-index: 50;
+  background: rgba(255,255,255,0.92);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* ---------- Couverture : un écran entier, le scrolly ne commence qu'au défilement ---------- */
+.intro { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 9vh 1.25rem 12vh; }
+.intro-contenu { width: 100%; max-width: 46rem; }
+.intro h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); line-height: 1.08; margin: 0 0 0.75rem; font-weight: 700; letter-spacing: -0.01em; }
+.signature { margin: 0 0 1.75rem; color: var(--gris-texte); font-style: italic; }
+.chapo { font-size: 1.2rem; line-height: 1.55; font-weight: 500; margin: 1.75rem 0 0; }
+.methodo { background: var(--fond-doux); border-left: 4px solid var(--bleu); border-radius: 4px; padding: 1rem 1.25rem; font-size: 0.9rem; line-height: 1.55; }
+.methodo h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+.methodo ul { margin: 0; padding-left: 1.1rem; }
+.methodo li + li { margin-top: 0.4rem; }
+.defiler { position: absolute; left: 0; right: 0; bottom: 2.2vh; text-align: center; margin: 0; font-size: 0.85rem; color: var(--gris-texte); letter-spacing: 0.02em; }
+.defiler .fleche { display: block; font-size: 1.4rem; line-height: 1; animation: rebond 1.8s ease-in-out infinite; }
+@keyframes rebond { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(6px); opacity: 1; } }
+
+/* ---------- Repères « à confirmer » (orange). Masqués par body.publication ---------- */
+.a-confirmer { color: var(--orange); }
+mark.a-verifier { background: rgba(226,87,43,0.14); color: inherit; border-bottom: 2px solid var(--orange); cursor: help; padding: 0 1px; }
+.note.a-confirmer { color: var(--orange); }
+body.publication .a-confirmer { display: none; }
+body.publication mark.a-verifier { background: none; border: 0; cursor: auto; }
+
+/* ---------- Scrollytelling ---------- */
+#scrolly { display: flex; gap: 2.5rem; padding: 0 2rem; max-width: 90rem; margin: 0 auto; }
+.etapes { flex: 0 0 42%; order: 1; padding-bottom: 10vh; }
+
+/* Chaque étape occupe un écran et son texte est centré verticalement */
+.step {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 0;
+  opacity: 0.25;
+  transition: opacity 0.35s;
+}
+.step.is-active { opacity: 1; }
+.step-contenu { padding: 0.4rem 0 0.4rem 1.5rem; border-left: 4px solid var(--fond-doux); transition: border-color 0.35s; }
+.step.is-active .step-contenu { border-left-color: var(--orange); }
+.step p { margin: 0 0 1.1rem; font-size: clamp(1.08rem, 1.15vw + 0.45rem, 1.32rem); line-height: 1.62; }
+.step h3 { margin: 0 0 1.1rem; font-size: clamp(1.4rem, 1.6vw + 0.5rem, 1.8rem); line-height: 1.25; }
+.citation { font-style: italic; }
+
+/* Bulle de définition : apparaît quand l'étape devient active */
+.step p.bulle { font-size: 1rem; }
+.bulle {
+  position: relative;
+  margin-top: 1.4rem !important;
+  padding: 0.85rem 1rem;
+  background: #fff6f1;
+  border: 1.5px solid var(--orange);
+  border-radius: 14px 14px 14px 3px;
+  font-size: 1rem;
+  line-height: 1.55;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.45s 0.3s, transform 0.45s 0.3s;
+}
+.bulle::before { content: "Définition"; display: block; font-weight: 700; font-size: 0.8rem; color: var(--orange); margin-bottom: 0.2rem; }
+.bulle::after { content: ""; position: absolute; left: 14px; bottom: -9px; width: 14px; height: 14px; background: #fff6f1; border-right: 1.5px solid var(--orange); border-bottom: 1.5px solid var(--orange); transform: rotate(45deg) skew(8deg, 8deg); }
+.step.is-active .bulle { opacity: 1; transform: none; }
+
+/* ---------- Panneau visuel collé à l'écran ---------- */
+.graphique { overflow: hidden; flex: 1; order: 2; position: sticky; top: 0; height: 100vh; margin: 0; padding-top: 3.8rem; display: flex; align-items: center; }
+.panneau { width: 100%; }
+#visuel { width: 100%; }
+.vue { display: none; }
+.vue.visible { display: block; }
+
+/* Structure commune à tous les graphiques */
+.titre { font-size: 1.05rem; line-height: 1.3; margin: 0 0 0.35rem; font-weight: 700; }
+.sous-titre { font-size: 0.8rem; line-height: 1.4; color: var(--gris-texte); margin: 0 0 0.6rem; }
+.note { font-size: 0.8rem; line-height: 1.4; color: var(--bleu); margin: 0.5rem 0 0; }
+.note:empty { display: none; }
+.source { font-size: 0.68rem; line-height: 1.4; color: var(--gris-texte); margin: 0.5rem 0 0; }
+
+.vue svg { width: 100%; height: auto; max-height: calc(100vh - 330px); display: block; }
+.axe text { font-family: var(--police); font-size: 11px; fill: var(--gris-texte); }
+.axe path, .axe line { stroke: #c5cdd3; }
+.etiquette { font-family: var(--police); font-size: 11px; font-weight: 600; fill: var(--encre); text-anchor: middle; }
+.titre-axe { font-family: var(--police); font-size: 11px; fill: var(--gris-texte); }
+.cat { font-family: var(--police); font-size: 13px; font-weight: 600; fill: var(--encre); text-anchor: end; }
+.titre-panneau { font-family: var(--police); font-size: 12px; font-weight: 700; fill: var(--encre); }
+.legende-svg { font-family: var(--police); font-size: 12px; fill: var(--encre); }
+.gros-chiffre { font-family: var(--police); font-size: 40px; font-weight: 700; }
+.moyen-chiffre { font-family: var(--police); font-size: 26px; font-weight: 700; }
+.petit-texte { font-family: var(--police); font-size: 11px; fill: var(--gris-texte); }
+.bulle-nom { font-family: var(--police); font-size: 10px; font-weight: 600; fill: #fff; text-anchor: middle; }
+.bulle-valeur { font-family: var(--police); font-size: 14px; font-weight: 700; fill: #fff; text-anchor: middle; }
+.bulle-sous { font-family: var(--police); font-size: 8.5px; fill: #fff; text-anchor: middle; }
+.bulle-detail { font-family: var(--police); font-size: 10px; fill: var(--gris-texte); text-anchor: middle; }
+.panneau-fond { fill: var(--fond-doux); }
+
+/* ---------- Fiches d'identité (une seule conception, utilisée partout) ---------- */
+.fiche { background: var(--fond); border: 1px solid var(--trait); border-bottom: 5px solid var(--orange); border-radius: 8px; overflow: hidden; transition: opacity 0.4s, transform 0.4s; }
+.fiche-tete { background: var(--bleu); color: #fff; padding: 0.8rem 0.9rem; display: flex; align-items: center; gap: 0.7rem; }
+.pastille { flex: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--orange); display: grid; place-items: center; font-weight: 700; }
+.fiche-id { display: flex; flex-direction: column; line-height: 1.2; }
+.fiche-etiquette { font-size: 0.7rem; opacity: 0.8; }
+.fiche-nom { font-size: 1.1rem; font-weight: 600; }
+.fiche dl { margin: 0; padding: 0.3rem 0.9rem 0.9rem; font-size: 0.85rem; line-height: 1.35; }
+.fiche dt { color: var(--gris-texte); font-size: 0.72rem; margin-top: 0.6rem; }
+.fiche dd { margin: 0; font-weight: 600; color: var(--bleu); }
+.badge { display: inline-block; background: var(--orange); color: #fff; font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; margin-left: 4px; }
+
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; align-items: start; }
+.trio .fiche.dim { opacity: 0.28; }
+.trio .fiche.focus { transform: translateY(-5px); }
+#fiche-unique .fiche { max-width: 26rem; margin: 0 auto; }
+#fiche-unique .fiche-nom { font-size: 1.3rem; }
+#fiche-unique .fiche dl { font-size: 0.95rem; }
+
+/* Fiche compacte : rappel de la personne qui parle (côté texte) */
+.bandeau { display: flex; gap: 0.8rem; align-items: center; background: var(--fond-doux); border-left: 5px solid var(--orange); border-radius: 6px; padding: 0.55rem 0.8rem; }
+.bandeau .pastille { width: 2.1rem; height: 2.1rem; font-size: 0.95rem; }
+.bandeau-id { flex: none; line-height: 1.2; }
+.bandeau-id .fiche-etiquette { color: var(--gris-texte); opacity: 1; }
+.bandeau-id .fiche-nom { font-size: 0.98rem; color: var(--encre); display: block; }
+.bandeau-champs { font-size: 0.74rem; line-height: 1.35; color: var(--gris-texte); display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.bandeau-champs b { color: var(--bleu); font-weight: 600; }
+
+/* ---------- Fiches côté texte ---------- */
+.fiche-inline { margin-top: 1.4rem; max-width: 25rem; }
+.fiche-inline .fiche-nom { font-size: 1.05rem; }
+.fiche-inline .fiche dl { font-size: 0.85rem; }
+.fiche:not(:has(.fiche-etiquette)) .fiche-tete { padding: 0.9rem; }
+.bandeau { background: var(--fond-doux); }
+
+/* ---------- Chiffres du texte reliés au graphique ---------- */
+.lien { border-bottom: 2px dotted var(--orange); cursor: pointer; border-radius: 2px; transition: background 0.2s; outline: none; }
+.lien:hover, .lien:focus-visible, .lien.actif { background: rgba(226, 87, 43, 0.18); }
+svg .estompe { opacity: 0.2; transition: opacity 0.2s; }
+svg rect.surligne { stroke: var(--encre); stroke-width: 2.5; }
+.etiquette-forte { font-size: 14px; }
+.surligne-champ { background: rgba(226, 87, 43, 0.2); border-radius: 3px; }
+
+/* ---------- Transition de zoom ---------- */
+#visuel { position: relative; }
+.vue.sortant { position: absolute; top: 0; left: 0; right: 0; }
+.badge-zoom { position: absolute; top: -2.3rem; left: 50%; transform: translateX(-50%); z-index: 3; background: var(--orange); color: #fff;
+              font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.9rem; border-radius: 999px; white-space: nowrap; }
+.badge-zoom[hidden] { display: none; }
+
+/* ---------- Graphique des candidats ---------- */
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; }
+.controles-label { font-size: 0.78rem; color: var(--gris-texte); margin-right: 0.2rem; }
+.controles button { font-family: var(--police); font-size: 0.78rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--bleu); background: var(--fond); color: var(--bleu); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.controles button:hover { background: var(--fond-doux); }
+.controles button[aria-pressed="true"] { background: var(--bleu); color: #fff; }
+.controles button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+#v-bulles svg { max-height: max(calc(100vh - 480px), 260px); }
+.bulle-groupe { cursor: pointer; transition: opacity 0.2s; outline: none; }
+.bulle-groupe.estompe { opacity: 0.25; }
+.bulle-groupe:hover circle, .bulle-groupe:focus-visible circle { stroke: var(--encre); stroke-width: 2.5; }
+.bulle-groupe.epingle circle { stroke: var(--encre); stroke-width: 3; }
+
+.detail { font-size: 0.8rem; line-height: 1.45; background: var(--fond-doux); border-left: 4px solid var(--bleu-clair); border-radius: 4px; padding: 0.55rem 0.8rem; margin-top: 0.5rem; min-height: 5.2rem; }
+.detail strong { font-size: 0.9rem; }
+.detail p { margin: 0.2rem 0 0; font-size: inherit; }
+.detail .calc { color: var(--gris-texte); }
+.detail .vide { color: var(--gris-texte); }
+.source-details { margin-top: 0.4rem; font-size: 0.75rem; color: var(--gris-texte); }
+.source-details summary { cursor: pointer; font-weight: 600; }
+.source-details .source { font-size: 0.68rem; }
+
+/* ---------- Pied de page ---------- */
+.sources { max-width: 46rem; margin: 10vh auto; padding: 0 1.25rem; font-size: 0.85rem; color: var(--gris-texte); }
+
+/* ---------- Mobile : le visuel reste épinglé en haut, le texte défile dessous ---------- */
+@media (max-width: 860px) {
+  .logo { height: 30px; top: 0.5rem; right: 0.6rem; }
+  #scrolly { display: block; padding: 0 1rem; }
+  .graphique { order: 0; position: sticky; top: 0; height: 52vh; margin: 0 -1rem; padding: 2.9rem 1rem 0; align-items: flex-start;
+               background: var(--fond); z-index: 5; border-bottom: 1px solid var(--trait); }
+  .etapes { order: 0; padding-bottom: 20vh; }
+  .step { position: relative; z-index: 1; min-height: 70vh; justify-content: flex-start; padding: 1.2rem 0; margin-bottom: 4vh; background: rgba(255,255,255,0.96); opacity: 0.5; }
+  .step.is-active { opacity: 1; }
+  .step p { font-size: 1.08rem; }
+  .etapes { flex: none; }
+  .intro { padding: 12vh 1.25rem 14vh; }
+  .controles-label { display: none; }
+  .detail { min-height: 4rem; font-size: 0.72rem; }
+  #v-bulles svg { max-height: 24vh; }
+  .titre { font-size: 0.85rem; margin-bottom: 0.25rem; }
+  .note { font-size: 0.7rem; margin-top: 0.3rem; }
+  .source, .sous-titre { display: none; }
+  .vue svg { max-height: 27vh; }
+  #intervenant { margin-bottom: 0.4rem; }
+  .bandeau { padding: 0.35rem 0.6rem; }
+  .bandeau-champs { display: none; }
+  .trio { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+  .trio .fiche dl { font-size: 0.62rem; padding: 0.2rem 0.5rem 0.6rem; }
+  .trio .fiche dt { font-size: 0.55rem; margin-top: 0.35rem; }
+  .trio .fiche-nom { font-size: 0.85rem; }
+  .trio .pastille { display: none; }
+  .trio .fiche-tete { padding: 0.5rem; }
+  #fiche-unique .fiche { max-width: 100%; }
+  #fiche-unique .fiche dl { font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step, .fiche, .bulle { transition: none; }
+  html { scroll-behavior: auto; }
+}

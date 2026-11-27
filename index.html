@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enseignants : le grand abandon ?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Pour publier : ajouter class="publication" sur <body> masque tous les repères orange « à confirmer » -->
+<body>
+
+  <img class="logo" src="logo.png" alt="Sciences Po, École de journalisme">
+
+  <header class="intro">
+    <div class="intro-contenu">
+    <h1>Enseignants : le grand abandon ?</h1>
+    <p class="signature">par Swann Deseine &amp; Esther Boulekouane</p>
+
+    <aside class="methodo">
+      <h2>Méthodologie</h2>
+      <ul>
+        <li><strong>Sources :</strong> DEPP (service statistique du ministère de l’Éducation nationale), Haut-commissariat à la stratégie et au plan, et recensement des propositions des candidats par la fondation IFRAP.</li>
+        <li><strong>Réalisé par l’IA (Claude) :</strong> les calculs et la construction de la base de données sur les salaires.</li>
+        <li><strong>Limites :</strong> seuls les fonctionnaires sont comptés, les périmètres varient selon les sources, les montants sont nominaux, et les graphiques décrivent des associations, pas des causes.</li>
+      </ul>
+    </aside>
+
+    <p class="chapo">Augmentation des démissions, crise de l’attractivité, salaires plus faibles que la moyenne européenne… que nous enseignent les données d’un des plus grands ministères de France ?</p>
+  </div>
+    <p class="defiler" aria-hidden="true">Faites défiler <span class="fleche">↓</span></p>
+  </header>
+
+  <main id="scrolly">
+
+    <!-- ===== Zone visuelle (fixe) ===== -->
+    <figure class="graphique" aria-live="polite">
+      <div class="panneau">
+
+        <div id="visuel">
+          <div id="badge-zoom" class="badge-zoom" hidden>Zoom sur 2023-2024</div>
+
+          <section id="v-trio" class="vue"><div id="trio" class="trio"></div></section>
+          <section id="v-fiche" class="vue"><div id="fiche-unique"></div></section>
+
+          <!-- Graphique 1 -->
+          <section id="v-depart" class="vue">
+            <h2 class="titre" id="titre-depart"></h2>
+            <p class="sous-titre">Départs définitifs volontaires des enseignants fonctionnaires du public, toute ancienneté confondue</p>
+            <div class="chart" id="chart-depart"></div>
+            <p class="note" id="note-depart"></p>
+            <p class="source">Source : HCSP / France Stratégie, note d’analyse n°154 (juin 2025), d’après RERS 2023 et Panorama statistique des personnels de l’enseignement scolaire (DEPP), figure 3 ; fichier « Données graphiques », feuille « Figure 3 ». Champ : enseignants fonctionnaires du secteur public, France métropolitaine + DROM. Pas de ventilation par ancienneté ni de données 2023-2024 dans cette source.</p>
+          </section>
+
+          <!-- Graphique 2 -->
+          <section id="v-stagiaires" class="vue">
+            <h2 class="titre">Le taux de démission des stagiaires du second degré a plus que doublé depuis 2008-2009</h2>
+            <p class="sous-titre">Démissions d’enseignants stagiaires du second degré public : effectifs (haut) et taux rapporté aux stagiaires en poste, pour 1 000 stagiaires (bas)</p>
+            <div class="chart" id="chart-stagiaires"></div>
+            <p class="note a-confirmer">Barre et point 2024-2025 (pâles) : valeurs lues sur le PDF, absentes des fichiers du Projet, à confirmer.</p>
+            <p class="source">Source : DEPP, Panorama statistique des personnels de l’enseignement scolaire 2025-2026, figure 11.5 (p. 322) ; Panel des personnels issus de BSA ; effectifs et taux : « Tableau maître », feuille « Données 2nd degré ». Champ : France, enseignants stagiaires du second degré public en activité, rémunérés au titre de l’éducation nationale, avec une affectation au 30 novembre de l’année N. Démissions uniquement : la rupture conventionnelle ne concerne pas les stagiaires.</p>
+          </section>
+
+          <!-- Graphique 3 -->
+          <section id="v-academies" class="vue">
+            <h2 class="titre">Créteil et Versailles : plus de départs que d’arrivées, et deux fois plus de nouveaux fonctionnaires que la France entière</h2>
+            <p class="sous-titre">À gauche : solde entre académies des enseignants titulaires sur un an (novembre 2023 à novembre 2024), en % des enseignants. À droite : part des enseignants du second degré public qui sont stagiaires ou récemment titulaires, en 2024.</p>
+            <div class="chart" id="chart-academies"></div>
+            <p class="note a-confirmer">Soldes entre académies (à gauche) : valeurs lues sur le PDF, absentes des fichiers du Projet (Panorama 2025), à confirmer.</p>
+            <p class="source">Source : DEPP, Panorama statistique des personnels de l’enseignement scolaire 2025 (taux de migration interacadémique) ; DEPP, Note d’information 26.37, Panel des personnels de l’éducation nationale issu de BSA, novembre 2024 (nouveaux fonctionnaires) ; fichier « depp-ni-2026-37 », feuille « Figure 3 ». Lecture : entre novembre 2023 et novembre 2024, le taux de migration interacadémique de Rennes est de 1,6 %. Les deux séries décrivent une situation, elles n’en donnent pas la cause.</p>
+          </section>
+
+          <!-- Graphique 4 -->
+          <section id="v-anciennete" class="vue">
+            <h2 class="titre">Départs volontaires des enseignants fonctionnaires du public, selon l’ancienneté</h2>
+            <p class="sous-titre">Nombre de départs définitifs volontaires par année scolaire</p>
+            <div class="chart" id="chart-anciennete"></div>
+            <p class="note">Données DEPP mises à jour : 2 859 départs en 2021-2022 et 2 489 en 2022-2023, contre 2 836 et 2 473 dans le premier graphique (HCSP).</p>
+            <p class="source">Source : DEPP, Panels des personnels issus de BSA, tableau 11.3. Champ : enseignants fonctionnaires du public, France, démissions et ruptures conventionnelles.</p>
+          </section>
+
+          <!-- Graphique 5 -->
+          <section id="v-waffle" class="vue">
+            <h2 class="titre">Répartition des départs volontaires en 2023-2024</h2>
+            <p class="sous-titre">Zoom sur le dernier point du graphique précédent · 2 366 départs au total · une case = 1 %</p>
+            <div class="chart" id="chart-waffle"></div>
+            <p class="note">Valeurs arrondies : 58,7 %, 22,0 % et 19,4 % dans la source.</p>
+            <p class="source">Source : DEPP, Panels des personnels issus de BSA, tableau 11.3. Champ : enseignants fonctionnaires du public, France, démissions et ruptures conventionnelles.</p>
+          </section>
+
+          <!-- Graphique 6 -->
+          <section id="v-bulles" class="vue">
+            <h2 class="titre">Salaires des enseignants : six candidats annoncent un pourcentage, deux un montant en euros, un ne chiffre pas</h2>
+            <p class="sous-titre">Mesures salariales recensées par l’IFRAP. Taille des bulles proportionnelle à la hausse annoncée, avec une échelle propre à chaque groupe : un pourcentage et un montant en euros ne se comparent pas. Survolez une bulle pour lire la proposition.</p>
+            <div class="chart" id="chart-bulles"></div>
+            <div id="detail-candidat" class="detail" aria-live="polite"></div>
+            <p class="source">Source : Fondation IFRAP, « Comparateur de programmes Présidentielles 2027 », rubrique Éducation nationale (https://www.ifrap.org/comparateurs/presidentielles-2027), données collectées le 6 novembre 2026. Mise en forme et calculs des auteurs. Contour pointillé : valeur calculée par les auteurs (3 % par an pendant 5 ans), non annoncée en l’état. Seul Bruno Retailleau précise explicitement un montant pour le début de carrière. Pour Dominique de Villepin, la mesure vise les métiers pédagogiques, pas seulement les professeurs. Non représentés : aucune mesure salariale recensée pour Fabien Roussel et François Ruffin ; « Proposition non encore connue » pour Nathalie Arthaud (cela ne dit pas qu’elle n’a pas de position). Source secondaire (think tank) : chaque proposition est à vérifier dans le programme officiel avant publication. Promesses de campagne, pas des mesures adoptées ; montants nominaux, sans l’inflation.</p>
+          </section>
+
+        </div>
+      </div>
+    </figure>
+
+    <!-- ===== Texte (défile) ===== -->
+    <article class="etapes">
+
+      <div class="step" data-vue="trio" data-focus="">
+        <p>En plein cœur des mobilisations sociales et à quelques mois de la présidentielle, les conditions d’apprentissage des élèves et d’exercice des enseignants sont en plein cœur de l’actualité. Depuis 15 ans, le métier fait face à une augmentation du nombre de départs volontaires, au point que près de 2&nbsp;500 d’entre eux ont quitté leur poste sur l’année 2023-2024.</p>
+        <p>Valentine, Gautier et Nathalie vivent, ou ont vécu, la réalité du métier. Ces jeunes professeurs ont tous les trois connu des débuts mouvementés au sein de l’Éducation nationale.</p>
+      </div>
+
+      <div class="step" data-vue="trio" data-focus="nathalie">
+        <p>À 47 ans, Nathalie était en recherche de stabilité professionnelle lorsqu’elle a envisagé de se reconvertir en tant qu’enseignante. <em class="citation">“J’ai eu un parcours un peu haché”</em>, raconte-t-elle. Après plusieurs années de travail dans l’audiovisuel, puis un poste dans la fonction territoriale, elle passe le CAPES, le concours pour devenir enseignant, en lettres modernes. Elle commence alors une carrière dans l’académie de <span class="lien" data-v="fiche" data-k="nathalie|Académie" title="Survolez pour repérer cette valeur">Bordeaux</span>.</p>
+      </div>
+
+      <div class="step" data-vue="trio" data-focus="nathalie">
+        <p>Mais après <span class="lien" data-v="fiche" data-k="nathalie|Ancienneté" title="Survolez pour repérer cette valeur">5 ans</span> d’enseignement, elle craque : <em class="citation">“je n’en pouvais plus”</em>. <em class="citation">“On te dit pendant l’année de stage que c’est normal de ne plus en pouvoir, puis les années suivantes on continue à te dire ‘tiens le coup !’”</em>, soupire-t-elle. Elle se souvient des horaires à rallonge auxquels elle s’astreignait pour préparer ses cours : <em class="citation">“le travail à la maison ne s’arrêtait jamais, je commençais à travailler à 21 heures, quand les enfants étaient couchés, et jusqu’à minuit”</em>. C’est donc à regret que Nathalie démissionne de son poste, <em class="citation">“mais qu’est ce que j’ai adoré faire ce métier!”</em>, s’exclame-t-elle.</p>
+      </div>
+
+      <div class="step" data-vue="depart-total">
+        <p>Selon les données de l’Éducation nationale, les départs volontaires des enseignants sont en hausse, toute ancienneté confondue. Sur l’année scolaire 2008-2009, le ministère a enregistré le départ de <span class="lien" data-v="depart" data-k="2008-2009" title="Survolez pour repérer cette valeur">364</span> enseignants, contre <span class="lien" data-v="depart" data-k="2022-2023" title="Survolez pour repérer cette valeur">2&nbsp;473</span> en 2022-2023. Un chiffre multiplié par plus de 6 en 15 ans.</p>
+      </div>
+
+      <div class="step" data-vue="depart-split">
+        <p><em class="citation">“C’est un phénomène minoritaire au regard de la masse, mais en progression, et qui tend à gagner le corps enseignant dans son ensemble”</em>, explique Pierre Périer, sociologue et enseignant à l’université Rennes 2.</p>
+        <div class="fiche-inline" data-personne="perier" data-mode="pleine"></div>
+      </div>
+
+      <div class="step" data-vue="depart-split">
+        <p><em class="citation">“C’est le signe d’une difficulté à s’insérer dans le métier, à durer, à persévérer, à maintenir son engagement dans un métier plus exigeant et pourtant moins reconnu”</em>, poursuit le spécialiste.</p>
+        <div class="fiche-inline" data-personne="perier" data-mode="compacte"></div>
+      </div>
+
+      <div class="step" data-vue="stagiaires">
+        <p>Les stagiaires et néo-titulaires sont particulièrement touchés par ce phénomène.</p>
+        <p class="bulle">Un stagiaire dans l’Éducation nationale est un lauréat du concours, nommé fonctionnaire stagiaire pendant 1 an, en attente de titularisation. Il est appelé néo-titulaire lors de sa première année à plein temps.</p>
+      </div>
+
+      <div class="step" data-vue="trio" data-focus="valentine">
+        <p>Valentine, aujourd’hui enseignante d’histoire-géographie dans l’académie de <span class="lien" data-v="fiche" data-k="valentine|Académie actuelle" title="Survolez pour repérer cette valeur">Grenoble</span>, se souvient très bien de ses premières années compliquées dans le métier. Après une année de stage, elle est mutée dans l’académie de <span class="lien" data-v="fiche" data-k="valentine|Académie de titularisation" title="Survolez pour repérer cette valeur">Créteil</span> pour sa première année de titularisation. Le passage en région parisienne est quasiment obligatoire pour les jeunes enseignants qui n’ont pas de point d’ancienneté, ne sont pas mariés, et n’ont souvent pas d’enfant. <em class="citation">“Même si tu le sais, la nouvelle et le déracinement font mal”</em>, souligne la jeune femme de <span class="lien" data-v="fiche" data-k="valentine|Âge" title="Survolez pour repérer cette valeur">27 ans</span>. <em class="citation">“Avec le recul, je dirais que ça ne s’est pas très bien passé, j’y allais souvent avec la boule au ventre”</em>.</p>
+      </div>
+
+      <div class="step" data-vue="academies">
+        <p>Pour Aude Paul, membre de la commission exécutive de la Sgen-CFDT de <span class="lien" data-v="academies" data-k="Créteil" title="Survolez pour repérer cette valeur">Créteil</span>, il est aujourd’hui plus difficile d’être un jeune professeur qu’il y a 20 ans. L’académie de <span class="lien" data-v="academies" data-k="Créteil" title="Survolez pour repérer cette valeur">Créteil</span> accueille structurellement beaucoup d’enseignants en début de carrière, puisqu’elle est considérée comme peu attractive, tandis que beaucoup de titulaires demandent leur mutation pour en partir.</p>
+        <div class="fiche-inline" data-personne="paul" data-mode="pleine"></div>
+      </div>
+
+      <div class="step" data-vue="academies">
+        <h3>“La réalité du métier”</h3>
+        <p>Car les jeunes enseignants, remplis d’idéaux sur l’importance de leur métier, déchantent souvent une fois un premier pied mis dans l’institution.</p>
+        <p>Aude Paul en accompagne un certain nombre au sein de son syndicat. <em class="citation">“On essaye de leur dire la vérité : l’administration est maltraitante, ça les étonne beaucoup”</em>. Elle explique par exemple que le premier salaire arrive souvent avec plusieurs mois de retard.</p>
+        <div class="fiche-inline" data-personne="paul" data-mode="compacte"></div>
+      </div>
+
+      <div class="step" data-vue="trio" data-focus="gautier">
+        <p>Gautier aussi fait le même constat. <em class="citation">“C’est comme si on était couturier dans un salon de coiffure”</em>. Reconverti après une carrière dans le secteur de la restauration, il a dû très vite s’adapter à ces nouvelles conditions. <em class="citation">“Quelques jours après la fin de mon contrat, j’étais devant une classe”</em>. Le jeune Breton, qui souhaitait rester dans son académie d’origine, a toutefois dû partir en région parisienne. S’il est passionné par son métier, il reste lucide : <em class="citation">“les conditions de lancement sont difficiles”</em>. Valentine partage ce constat et souffle d’une voix grinçante : <em class="citation">“sur le compte de la vocation, on peut justifier tout un tas de choses”</em>.</p>
+      </div>
+
+      <div class="step" data-vue="academies">
+        <p>Le sociologue Pierre Périer analyse cette tendance. <em class="citation">“Les jeunes professeurs découvrent la réalité du métier, qui ne correspond pas à ce qu’ils avaient imaginé”</em>. Et d’ajouter : <em class="citation">“ils débutent dans les postes les plus difficiles, n’ont que très peu de temps pour se préparer : il y a une forme de désenchantement”</em>.</p>
+        <div class="fiche-inline" data-personne="perier" data-mode="compacte"></div>
+      </div>
+
+      <div class="step" data-vue="anciennete">
+        <p>Et si les débuts sont si difficiles, les poursuites de carrière ne sont pas pour autant synonymes d’amélioration. En témoigne l’évolution des départs volontaires chez les enseignants de plus de 5 ans d’ancienneté. En augmentation depuis 2015, ils sont, depuis l’année scolaire <span class="lien" data-v="anciennete" data-k="2021-2022" title="Survolez pour repérer cette valeur">2021-2022</span>, plus importants que ceux des néo-titulaires.</p>
+      </div>
+
+      <div class="step" data-vue="waffle">
+        <p>Sur l’année scolaire 2023-2024, les titulaires de plus de 5 ans représentaient <span class="lien" data-v="waffle" data-k="tit5plus" title="Survolez pour repérer cette valeur">59&nbsp;%</span> des départs volontaires, contre <span class="lien" data-v="waffle" data-k="stag" title="Survolez pour repérer cette valeur">22&nbsp;%</span> du côté des enseignants-stagiaires.</p>
+      </div>
+
+      <div class="step" data-vue="depart-split">
+        <p>Pour comprendre ce décrochage qui augmente avec l’ancienneté, il faut d’abord noter l’instauration des ruptures conventionnelles au sein de l’Éducation nationale, en 2020, qui permet de faciliter les départs. Si ce facteur est corrélé, le lien de causalité n’est pas prouvé.</p>
+        <p class="bulle">La rupture conventionnelle est un départ négocié entre l’enseignant et l’administration. Contrairement à une démission, elle ouvre des droits aux allocations chômage.</p>
+      </div>
+
+      <div class="step" data-vue="fiche" data-focus="charbonnier">
+        <p>Un facteur déterminant apparaît à l’analyse des salaires. Éric Charbonnier explique que <em class="citation">“les stagiaires et les néo-titulaires ont un salaire proche de la moyenne des pays de l’OCDE, et les enseignants en milieu de carrière ont quant à eux un salaire 20&nbsp;% inférieur à cette moyenne.”</em> La prime Grenelle, instaurée en 2021, permet de maintenir au niveau les revenus sur les premières années. Les professeurs qui n’y sont plus éligibles ont, quant à eux, perdu en pouvoir d’achat avec les années.</p>
+        <p class="bulle">La prime Grenelle est une prime d’attractivité versée chaque mois aux enseignants. Elle vise à mieux payer les débuts de carrière : son montant baisse avec l’ancienneté. Elle disparaît au-delà de quatre ans d’ancienneté environ.</p>
+      </div>
+
+      <div class="step" data-vue="fiche" data-focus="charbonnier">
+        <p>Au collège, 42&nbsp;% des enseignants de moins de 30 ans se disent satisfaits de leur salaire, contre 27&nbsp;% des 50 ans et plus. L’analyste de l’OCDE abonde : <em class="citation">“aujourd’hui, un enseignant en début de carrière a presque le même salaire que les enseignants de 15 ans d’exercice.”</em></p>
+      </div>
+
+      <div class="step" data-vue="fiche" data-focus="perier">
+        <p>Ce déclassement économique représente une <em class="citation">“preuve tangible du peu de considération accordé à la profession”</em>, insiste Pierre Périer. Selon lui, ce déficit de reconnaissance - des élèves, des parents, et de l’institution - est un sentiment dominant chez les enseignants, qui explique ainsi la perte d’attractivité du métier.</p>
+      </div>
+
+      <div class="step" data-vue="bulles">
+        <p>Une crise du métier dont ont bien conscience les candidats déclarés au 26 novembre, et sur laquelle chacun compte peser à sa manière. Promesses de campagne, ou véritable combat politique ?</p>
+      </div>
+
+      <div class="step" data-vue="bulles">
+        <p><em class="citation">“Dans tous ces débats, la place donnée à l’éducation et à l’enseignement est minime. C’est l’une des difficultés de ces présidentiables : avoir une politique pour la jeunesse, l’Éducation nationale et l’enseignement supérieur”</em>, conclut Pierre Périer.</p>
+        <div class="fiche-inline" data-personne="perier" data-mode="compacte"></div>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="sources">
+    <p><strong>Sources des données.</strong> HCSP / France Stratégie, note d’analyse n°154 (juin 2025) ; DEPP, Panorama statistique des personnels de l’enseignement scolaire, tableau 11.3 et figure 11.5 ; DEPP, Note d’information 26.37 ; Fondation IFRAP, comparateur de programmes présidentielles 2027.</p>
+  </footer>
+
+  <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://unpkg.com/scrollama@3.2.0"></script>
+  <script src="donnees.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

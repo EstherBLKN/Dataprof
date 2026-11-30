@@ -1,0 +1,30 @@
+SITE « ENSEIGNANTS : LE GRAND ABANDON ? »  -  version finale, complète et autonome
+
+Ce dossier ne dépend d'AUCUN service extérieur (polices, graphiques, images : tout est inclus).
+
+POUR LE METTRE EN LIGNE SUR GITHUB PAGES
+1. Décompressez ce ZIP sur votre ordinateur.
+2. Dans votre dépôt GitHub : « Add file » > « Upload files ».
+3. Glissez TOUS les fichiers du dossier « grand-abandon » (pas le dossier lui-même). LISEZ-MOI.txt est facultatif.
+4. « Commit changes », attendez quelques minutes, puis rechargez la page avec Ctrl+Maj+R (Cmd+Maj+R sur Mac).
+
+LES NOMS DOIVENT ÊTRE EXACTS (minuscules, tirets, pas d'espaces) :
+  - cloture.png
+  - d3.min.js
+  - donnees.js
+  - font-fraunces-600.woff2
+  - font-fraunces-700.woff2
+  - font-newsreader-400-italic.woff2
+  - font-newsreader-400.woff2
+  - font-newsreader-600-italic.woff2
+  - font-newsreader-600.woff2
+  - font-newsreader-700.woff2
+  - illustration-couleur.png
+  - illustration.png
+  - index.html
+  - logo.png
+  - script.js
+  - scrollama.min.js
+  - style.css
+
+POUR TESTER SUR VOTRE ORDINATEUR : double-cliquez sur index.html (rien à installer).
